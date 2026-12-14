@@ -16,4 +16,7 @@
    export { LuUsers as UsersIcon } from "react-icons/lu";
    export { CiCalendar as CalendarIcon } from "react-icons/ci";
    export { CiCreditCard1 as CardIcon } from "react-icons/ci";
+   export { IoMdAdd as AddIcon } from "react-icons/io";
+   export { FiTrash as DeleteIcon } from "react-icons/fi";
+   export { FiEdit2 as EditIcon } from "react-icons/fi";
    

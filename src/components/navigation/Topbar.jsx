@@ -22,7 +22,6 @@ const pageNames = {
 
 export const Topbar = () => {
   const { pathname } = useLocation();
-  console.log(pathname);
 
   const crumbs = pathname
     .split("/")

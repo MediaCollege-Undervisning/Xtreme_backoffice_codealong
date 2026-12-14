@@ -13,3 +13,24 @@
    Styling er klar i button.module.css:
      import styles from "./button.module.css";
    Klasser: button, fullWidth, primary, outline, ghost, danger, small, smallDanger */
+
+import { Link } from "react-router-dom";
+import styles from "./button.module.css";
+
+export const Button = ({ children, variant, to, ...rest }) => {
+  const className = `${styles.button} ${styles[variant]}`;
+
+  if (to) {
+    return (
+      <Link to={to} className={className} {...rest}>
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <button className={className} {...rest}>
+      {children}
+    </button>
+  );
+};

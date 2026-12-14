@@ -18,17 +18,60 @@
 
 import { useLoaderData } from "react-router-dom";
 import styles from "../listPage.module.css";
+import { PageHeader } from "../../components/pageHeader/PageHeader";
+import { Button } from "../../components/button/Button";
+import { DeleteIcon, EditIcon } from "../../components/icon/icons";
+import { formatDate } from "../../helpers/formatDate";
 
 export const Blogs = () => {
   const blogs = useLoaderData();
 
   return (
-    <section className={styles.toolbar}>
-      <ul>
-        {blogs.map((blog) => (
-          <li key={blog._id}>{blog.title}</li>
-        ))}
-      </ul>
+    <section>
+      <PageHeader
+        title='Blogs'
+        subtitle={"Opret, ret og slet blogindlæg på hjemmesiden"}
+      />
+      <div className='table-card'>
+        <div className={styles.toolbar}>
+          <table className='table'>
+            <thead>
+              <tr>
+                <th>Billede</th>
+                <th>Titel</th>
+                <th>Forfatter</th>
+                <th>Oprettet</th>
+                <th>
+                  <span className='visually-hidden'>Handlinger</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {blogs.map((blog) => (
+                <tr key={blog._id}>
+                  <td>
+                    <img src={blog.image} alt='' className='thumb' />
+                  </td>
+                  <td>
+                    <p className='title'>{blog.title}</p>
+                    <p className='muted clamp'>{blog.teaser}</p>
+                  </td>
+                  <td>{blog.author}</td>
+                  <td>{formatDate(blog.createdAt)}</td>
+                  <td className='actions'>
+                    <Button variant='small' to={`${blog._id}/edit`}>
+                      <EditIcon /> Ret
+                    </Button>
+                    <Button variant='smallDanger'>
+                      <DeleteIcon /> Slet
+                    </Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
   );
 };

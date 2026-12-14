@@ -15,3 +15,17 @@
      import styles from "./pageHeader.module.css";
    Klasser: header, titleGroup, back, subtitle
    <h1> inde i .header styles automatisk. */
+
+import styles from "./pageHeader.module.css";
+
+export const PageHeader = ({ title, subtitle, children }) => {
+  return (
+    <header className={styles.header}>
+      <div className={styles.titleGroup}>
+        <h1>{title}</h1>
+        <h2 className={styles.subtitle}>{subtitle}</h2>
+      </div>
+      {children}
+    </header>
+  );
+};

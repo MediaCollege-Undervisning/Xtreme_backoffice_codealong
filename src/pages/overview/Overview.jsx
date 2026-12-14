@@ -12,6 +12,11 @@
    Klasser: stats, statCard, card, statIcon, statValue, statLink, columns, list
    Global klasse: muted (grå tekst). <h2> i .card og <li> i .list styles automatisk. */
 
+import { useLoaderData } from "react-router-dom";
+
 export const Overview = () => {
+  const { blogs, messages } = useLoaderData();
+
+  console.log(blogs)
   return <h1>Oversigt</h1>;
 };
