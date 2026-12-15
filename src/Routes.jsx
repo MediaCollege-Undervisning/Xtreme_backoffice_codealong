@@ -21,10 +21,20 @@ import { BackofficeLayout } from "./components/layouts/BackofficeLayout";
 import { Blogs } from "./pages/blogs/Blogs";
 import { Reviews } from "./pages/reviews/Reviews";
 import { Overview } from "./pages/overview/Overview";
-import { blogLoader, blogsLoader, messagesLoader, overviewLoader, reviewLoader, reviewsLoader, userLoader, usersLoader } from "./loaders/DataLoaders";
+import {
+  blogLoader,
+  blogsLoader,
+  messagesLoader,
+  overviewLoader,
+  reviewLoader,
+  reviewsLoader,
+  userLoader,
+  usersLoader,
+} from "./loaders/DataLoaders";
 import { Error } from "./components/errorElement/Error";
 import { Messages } from "./pages/messages/Messages";
 import { Users } from "./pages/users/Users";
+import { BlogForm } from "./pages/blogs/BlogForm";
 
 export const routes = createBrowserRouter([
   { path: "/login", element: <h1>Login</h1> },
@@ -47,6 +57,10 @@ export const routes = createBrowserRouter([
             path: "blogs/:id/edit",
             element: <h1>Ret blog</h1>,
             loader: blogLoader,
+          },
+          {
+            path: "blogs/new",
+            element: <BlogForm/>,
           },
           { path: "messages", element: <Messages />, loader: messagesLoader },
           { path: "users", element: <Users />, loader: usersLoader },

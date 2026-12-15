@@ -32,6 +32,9 @@ export const Blogs = () => {
         title='Blogs'
         subtitle={"Opret, ret og slet blogindlæg på hjemmesiden"}
       />
+      <Button to='new' variant='primary'>
+        Opret
+      </Button>
       <div className='table-card'>
         <div className={styles.toolbar}>
           <table className='table'>

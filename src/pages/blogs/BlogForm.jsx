@@ -10,3 +10,62 @@
    Styling er klar i formPage.module.css:
      import styles from "../formPage.module.css";
    Klasser: form, columns, card, narrow, buttons */
+import { useForm } from "react-hook-form";
+import styles from "../formPage.module.css";
+import { Button } from "../../components/button/Button";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
+
+  const schema = yup.object({
+    title: yup.string().trim().required("Skriv en titel"),
+    author: yup.string().trim().required("Angiv en forfatter"),
+    teaser: yup.string().trim().required("Skriv en kort teaser"),
+    content: yup.string().trim().required("Skriv selve indholdet"),
+  });
+
+
+export const BlogForm = () => {
+  const { register, handleSubmit, formState: {errors} } = useForm({
+    resolver: yupResolver(schema)
+  });
+
+  const onSubmit = async (data) => {
+    console.log(data);
+
+    const formData = new FormData();
+    formData.append("title", data.title);
+    formData.append("author", data.author);
+    formData.append("teaser", data.teaser);
+    formData.append("content", data.content);
+
+    if (data.image?.[0]) {
+      formData.append("image", data.image[0]);
+    }
+
+    
+  };
+
+  return (
+    <section>
+      <form className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate>
+        <label>Titel</label>
+        <input aria-label='Titel' required {...register("title")} />
+        {errors.title && <p>{errors.title.message}</p>}
+        <label>Forfatter</label>
+        <input aria-label='Forfatter' required {...register("author")} />
+        <label>Teaser</label>
+        <input aria-label='Teaser' required {...register("teaser")} />
+        <label>Indhold</label>
+        <textarea
+          rows={10}
+          aria-label='Indhold'
+          required
+          {...register("content")}
+        />
+        <label>Billede</label>
+        <input type='file' {...register("image")} />
+        <Button type='submit'>Opret blogindlæg</Button>
+      </form>
+    </section>
+  );
+};
