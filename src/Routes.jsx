@@ -55,12 +55,12 @@ export const routes = createBrowserRouter([
           { path: "blogs", element: <Blogs />, loader: blogsLoader },
           {
             path: "blogs/:id/edit",
-            element: <h1>Ret blog</h1>,
+            element: <BlogForm />,
             loader: blogLoader,
           },
           {
             path: "blogs/new",
-            element: <BlogForm/>,
+            element: <BlogForm />,
           },
           { path: "messages", element: <Messages />, loader: messagesLoader },
           { path: "users", element: <Users />, loader: usersLoader },

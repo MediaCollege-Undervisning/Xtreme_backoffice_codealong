@@ -8,8 +8,8 @@
 
 import { serverPath } from "../settings";
 
-export const apiFetch = async (endpoint) => {
-  const response = await fetch(`${serverPath}/${endpoint}`);
+export const apiFetch = async (endpoint, { method = "GET", body } = {}) => {
+  const response = await fetch(`${serverPath}/${endpoint}`, { method, body });
 
   if (!response.ok) {
     throw new Error(`Fejl: ${response.status}`);
