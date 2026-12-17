@@ -9,13 +9,32 @@
 import { serverPath } from "../settings";
 
 export const apiFetch = async (endpoint, { method = "GET", body } = {}) => {
-  const response = await fetch(`${serverPath}/${endpoint}`, { method, body });
+  const isFormData = body instanceof FormData;
+  const isJson = body && !isFormData;
+  const headers = {};
+  const token = localStorage.getItem("token");
 
-  if (!response.ok) {
-    throw new Error(`Fejl: ${response.status}`);
+  if (isJson) {
+    headers["Content-Type"] = "application/json";
   }
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  const response = await fetch(`${serverPath}/${endpoint}`, {
+    method,
+    headers,
+    body: isJson ? JSON.stringify(body) : body,
+  });
 
   const result = await response.json();
 
+  if (!response.ok) {
+    const error = new Error(
+      result.message || `Fejl fra API'et (${response.status})`,
+    );
+    error.status = response.status;
+    throw error;
+  }
   return result.data;
-};
+}; 

@@ -35,14 +35,17 @@ import { Error } from "./components/errorElement/Error";
 import { Messages } from "./pages/messages/Messages";
 import { Users } from "./pages/users/Users";
 import { BlogForm } from "./pages/blogs/BlogForm";
+import { Login } from "./pages/login/Login";
+import { ProtectedRoute } from "./pages/ProtectedRoute";
 
 export const routes = createBrowserRouter([
-  { path: "/login", element: <h1>Login</h1> },
+  { path: "/login", element: <Login /> },
   {
     path: "/",
     index: true,
     element: <Navigate to='/backoffice' replace />,
   },
+  // {element: <ProtectedRoute/>},
   {
     path: "/backoffice",
     element: <BackofficeLayout />,

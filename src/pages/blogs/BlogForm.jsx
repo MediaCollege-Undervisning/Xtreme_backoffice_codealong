@@ -44,9 +44,8 @@ export const BlogForm = () => {
   });
 
   const onSubmit = async (data) => {
-    console.log(data);
-
     const formData = new FormData();
+
     formData.append("title", data.title);
     formData.append("author", data.author);
     formData.append("teaser", data.teaser);
